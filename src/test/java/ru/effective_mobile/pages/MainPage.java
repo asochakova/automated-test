@@ -19,15 +19,12 @@ public class MainPage extends BasePage {
     }
 
     public MainPage checkUrl() {
-        Assert.assertTrue(
-                driver.getCurrentUrl().contains("inventory"),
-                "error url: " + driver.getCurrentUrl()
-        );
+        waiterWrapper.waitOpenPage("inventory");
         return this;
     }
 
     public MainPage checkMenuBtnDisplayed(){
-        Assert.assertTrue(menuBtn.isDisplayed(), "menu is not displayed");
+        waiterWrapper.waitDisplayedElementState(menuBtn);
         return this;
     }
 
