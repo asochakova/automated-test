@@ -13,33 +13,27 @@ import java.util.Map;
 
 public class BaseTest {
 
-    private final ThreadLocal<WebDriver> webDriverThreadLocal = new ThreadLocal<>();
+    protected WebDriver driver;
 
     @BeforeClass
     public void setUp(){
         WebDriverManager.chromedriver().setup();
-        setWebDriverThreadLocal();
-        BasePage.setConfig(getWebDriver());
+        setWebDriver();
     }
 
     @AfterClass(alwaysRun = true)
     public void tearDown(){
-        getWebDriver().close();
-        getWebDriver().quit();
+        driver.close();
+        driver.quit();
     }
 
 
-    private void setWebDriverThreadLocal() {
-        WebDriver driver = new ChromeDriver(getChromeOptions());
+    private void setWebDriver() {
+        driver = new ChromeDriver(getChromeOptions());
         driver.manage().window().maximize();
         driver.manage().deleteAllCookies();
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(5)); // ожидание загрузки страницы
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(4)); // ожидание элементов
-        webDriverThreadLocal.set(driver);
-    }
-
-    protected WebDriver getWebDriver() {
-        return webDriverThreadLocal.get();
     }
 
     private static ChromeOptions getChromeOptions() {

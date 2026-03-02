@@ -9,14 +9,20 @@ import java.time.Duration;
 
 public class SeleniumWaiterWrapper {
 
+    private final static Duration defaultDuration = Duration.ofSeconds(4);
     private WebDriver driver;
 
     public SeleniumWaiterWrapper(WebDriver driver) {
         this.driver = driver;
     }
 
+    public void waitOpenPage(String url) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(webDriver -> webDriver.getCurrentUrl().contains(url));
+    }
+
     public void waitClickableElementState(WebElement element) {
-        waitClickableElementState(element,  Duration.ofSeconds(5));
+        waitClickableElementState(element,  defaultDuration);
     }
 
     public void waitClickableElementState(WebElement element, Duration duration) {
@@ -25,7 +31,7 @@ public class SeleniumWaiterWrapper {
     }
 
     public void waitDisplayedElementState(WebElement element) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        WebDriverWait wait = new WebDriverWait(driver, defaultDuration);
         wait.until(ExpectedConditions.visibilityOf(element));
     }
 }

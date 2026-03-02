@@ -1,5 +1,6 @@
 package ru.effective_mobile.pages;
 
+import org.openqa.selenium.WebDriver;
 import ru.effective_mobile.core.BasePage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -25,7 +26,8 @@ public class LoginPage extends BasePage {
     @FindBy(xpath = "//*[@data-test='error']")
     private WebElement errorElement;
 
-    public LoginPage() {
+    public LoginPage(WebDriver driver) {
+        super(driver);
         driver.get(ProjectUrls.BASE_URL);
         PageFactory.initElements(driver, this);
     }

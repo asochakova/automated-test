@@ -9,7 +9,7 @@ public class FailedLoginTest extends BaseTest {
 
     @Test
     public void incorrectPasswordTest() {
-        new LoginPage()
+        new LoginPage(driver)
                 .inputLogin(Users.STANDARD_USER)
                 .inputPassword("notExist000")
                 .clickLoginBtn()
@@ -18,7 +18,7 @@ public class FailedLoginTest extends BaseTest {
 
     @Test
     public void lockedUserTest() {
-        new LoginPage()
+        new LoginPage(driver)
                 .inputLogin(Users.LOCKED_OUT_USER)
                 .inputPassword(Users.PASSWORD)
                 .clickLoginBtn()
@@ -27,7 +27,7 @@ public class FailedLoginTest extends BaseTest {
 
     @Test
     public void doLoginWithEmptyFieldsTest() {
-        new LoginPage()
+        new LoginPage(driver)
                 .clickLoginBtn()
                 .checkErrorText("Epic sadface: Username is required");
     }

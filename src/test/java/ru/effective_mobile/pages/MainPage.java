@@ -1,5 +1,6 @@
 package ru.effective_mobile.pages;
 
+import org.openqa.selenium.WebDriver;
 import ru.effective_mobile.core.BasePage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -14,20 +15,18 @@ public class MainPage extends BasePage {
     @FindBy(id = "react-burger-menu-btn")
     private WebElement menuBtn;
 
-    public MainPage() {
+    public MainPage(WebDriver driver) {
+        super(driver);
         PageFactory.initElements(driver, this);
     }
 
     public MainPage checkUrl() {
-        Assert.assertTrue(
-                driver.getCurrentUrl().contains("inventory"),
-                "error url: " + driver.getCurrentUrl()
-        );
+        waiterWrapper.waitOpenPage("inventory");
         return this;
     }
 
     public MainPage checkMenuBtnDisplayed(){
-        Assert.assertTrue(menuBtn.isDisplayed(), "menu is not displayed");
+        waiterWrapper.waitDisplayedElementState(menuBtn);
         return this;
     }
 
