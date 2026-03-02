@@ -4,11 +4,11 @@ import org.openqa.selenium.WebDriver;
 
 public class BasePage {
 
-    protected static WebDriver driver;
-    protected static SeleniumWaiterWrapper waiterWrapper;
+    protected WebDriver driver;
+    protected SeleniumWaiterWrapper waiterWrapper;
 
-    public static void setConfig(WebDriver webDriver) {
-        driver = webDriver;
+    public BasePage(WebDriver driver) {
+        this.driver = driver;
         waiterWrapper = new SeleniumWaiterWrapper(driver);
     }
 }

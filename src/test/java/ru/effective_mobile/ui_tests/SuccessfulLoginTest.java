@@ -10,9 +10,9 @@ public class SuccessfulLoginTest extends BaseTest {
 
     @Test
     public void successfulLoginTest() {
-        new LoginPage()
+        new LoginPage(driver)
                 .doLogin(Users.STANDARD_USER, Users.PASSWORD);
-        new MainPage()
+        new MainPage(driver)
                 .checkUrl()
                 .checkShoppingCartDisplayed()
                 .checkMenuBtnDisplayed();
@@ -21,9 +21,9 @@ public class SuccessfulLoginTest extends BaseTest {
 
     @Test
     public void doLoginPerformanceGlitchUserTest() {
-        new LoginPage()
+        new LoginPage(driver)
                 .doLogin(Users.PERFORMANCE_GLITCH_USER, Users.PASSWORD);
-        new MainPage()
+        new MainPage(driver)
                 .checkUrl()
                 .checkShoppingCartDisplayed()
                 .checkMenuBtnDisplayed();
